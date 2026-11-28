@@ -169,6 +169,88 @@
   .scare h2 { color: #fff4d5; text-shadow: 3px 4px #90061d; }
   .scare .bath-note { margin-inline: auto; color: #ffc89d; }
 
+
+  .scare[open] { display: block; overflow: hidden; padding: 0; background: #07080a; }
+  .scare .scare-frame[hidden], .scare .bath-door[hidden] { display: none; }
+  .scare-close {
+    position: absolute; z-index: 4; bottom: max(14px, env(safe-area-inset-bottom));
+    right: 14px; background: #140910e8;
+  }
+  .bath-door {
+    display: grid; place-content: center; justify-items: center; gap: clamp(12px, 3vh, 26px);
+    width: 100%; height: 100%; color: #e0dcd5;
+    background: radial-gradient(ellipse at 50% 44%, #5c5d54, #181a18 45%, #050607 79%);
+  }
+  .door-panel {
+    position: relative; width: min(41vw, 25vh); height: min(54vh, 76vw);
+    border: 5px solid #2b2825; border-bottom-width: 8px; border-radius: 2px;
+    background: linear-gradient(91deg, #100e0b, #3a352e 37%, #25211c 75%, #14100d);
+    box-shadow: 2px 7px 22px #000d, inset 2px 0 3px #b0a38750;
+    transform-origin: 20% 50%; animation: door-creep 1.65s ease-in both;
+  }
+  .door-panel::before {
+    content: ""; position: absolute; inset: 5% 10%; border: 1px solid #b0a38726;
+    box-shadow: inset 0 0 8px #0008;
+  }
+  .door-panel::after {
+    content: ""; position: absolute; right: 12%; top: 55%; width: 12%; aspect-ratio: 1;
+    border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a58e64, #261e16 65%);
+  }
+  @keyframes door-creep { to { transform: perspective(500px) rotateY(-10deg) scale(1.05); } }
+  .door-caption { margin: 0; color: #e4ded3; font-weight: 700; }
+  .scare .scare-frame {
+    display: grid; align-content: end; width: 100%; height: 100%; padding: 0 14px 80px;
+    overflow: hidden; background: radial-gradient(ellipse at center, #661419, #1c050b 56%, #060003 80%);
+  }
+  .scare[open] .scare-frame { animation: none; }
+  .scare-frame::before { inset: 3% 8%; }
+  .scare h2 {
+    position: relative; z-index: 1; margin: 0; font-size: clamp(2.05rem, 8vw, 5.4rem);
+    overflow-wrap: anywhere; -webkit-text-stroke: .4px #3b0607;
+  }
+  .scare-face {
+    position: absolute; left: 50%; top: 45%; width: min(90vw, 82vh);
+    aspect-ratio: .86; isolation: isolate;
+    border-radius: 46% 48% 40% 43% / 39% 37% 62% 62%;
+    background:
+      radial-gradient(ellipse at 50% 74%, #5b2920, transparent 37%),
+      radial-gradient(ellipse at 52% 42%, #d4a579, #8e5a49 37%, #49302f 62%, #180c13 83%);
+    box-shadow: inset 2px 9px 40px #ffffb031, inset 0 -45px 65px #14020c;
+    filter: contrast(1.3) drop-shadow(0 4px 16px #000e);
+    transform: translate(-50%, -50%) scale(1.15);
+    animation: lunge 550ms cubic-bezier(.15,.8,.15,1) both;
+  }
+  .scare-face::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: .25;
+    background: repeating-linear-gradient(172deg, transparent 0 4px, #2c0006 4px 6px);
+    pointer-events: none;
+  }
+  .scare-eye {
+    position: absolute; top: 27%; width: 30%; height: 20%; border-radius: 47%;
+    background: radial-gradient(ellipse, #f5dcbb 0 10%, #aa3724 12% 17%, #11050a 20% 57%, transparent 73%);
+    box-shadow: 0 -12px 25px #180811, inset 0 0 10px #130711;
+  }
+  .scare-eye:first-child { left: 14%; transform: rotate(15deg); }
+  .scare-eye:nth-child(2) { right: 14%; transform: rotate(-17deg); }
+  .scare-mouth {
+    position: absolute; left: 28%; top: 54%; width: 44%; height: 34%; overflow: hidden;
+    border: 4px solid #492124; border-radius: 44% 46% 50% 49%; background: #100209;
+    box-shadow: 0 7px 24px #2d0b0c, inset 0 0 30px #000;
+  }
+  .scare-mouth::before, .scare-mouth::after {
+    content: ""; position: absolute; left: 13%; right: 13%; height: 23%;
+    background: repeating-linear-gradient(87deg, #c9b18b 0 13%, #7d5550 14% 17%);
+  }
+  .scare-mouth::before { top: 0; border-radius: 15% 18% 55% 45%; }
+  .scare-mouth::after { bottom: 0; border-radius: 55% 50% 20% 16%; }
+  @keyframes lunge {
+    0% { transform: translate(-50%, -50%) scale(.36) rotate(-7deg); }
+    27% { transform: translate(-48%, -50%) scale(1.38) rotate(3deg); }
+    47% { transform: translate(-53%, -49%) scale(1.25) rotate(-5deg); }
+    69% { transform: translate(-49%, -51%) scale(1.23) rotate(2deg); }
+    100% { transform: translate(-50%, -50%) scale(1.15); }
+  }
+
   @media (max-width: 660px) {
     .scene { grid-template-columns: 1fr; }
     figure { width: min(87%, 330px); justify-self: center; }
@@ -201,13 +283,18 @@
     </figure>
   </div>
 </main>
-<dialog id="scare" class="scare" aria-labelledby="scare-title">
-  <div class="scare-frame">
-    <span class="scare-duck" aria-hidden="true">☠️</span>
-    <h2 id="scare-title">ВАННА ВЗОРВАЛАСЬ!</h2>
-    <p class="bath-note">Резиновая утка выбралась из пены.</p>
-    <form method="dialog"><button type="submit" autofocus>Закрыть скример</button></form>
+<dialog id="scare" class="scare" aria-label="Ванная">
+  <div class="bath-door">
+    <div class="door-panel" aria-hidden="true"></div>
+    <p class="door-caption">Кто-то за дверью…</p>
   </div>
+  <div class="scare-frame" hidden>
+    <div class="scare-face" aria-hidden="true">
+      <i class="scare-eye"></i><i class="scare-eye"></i><i class="scare-mouth"></i>
+    </div>
+    <h2 id="scare-title">ВАННА ВЗОРВАЛАСЬ!</h2>
+  </div>
+  <form method="dialog"><button class="scare-close" type="submit" autofocus>Закрыть</button></form>
 </dialog>
 <script>
   const headline = document.querySelector('#headline');
@@ -373,13 +460,43 @@
     bubbles.append(bubble);
   }
 
+  const scare = document.querySelector('#scare');
+  const bathDoor = scare.querySelector('.bath-door');
+  const scareFrame = scare.querySelector('.scare-frame');
+  let scareTimer;
+
+  scare.addEventListener('close', () => clearTimeout(scareTimer));
+
+  function openScare() {
+    clearTimeout(scareTimer);
+    bathDoor.hidden = false;
+    scareFrame.hidden = true;
+    scare.showModal();
+
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (Audio) {
+      try {
+        audio ??= new Audio();
+        if (audio.state !== 'running') void audio.resume().catch(() => {});
+      } catch {
+        // The visual reveal also works when sound is unavailable.
+      }
+    }
+
+    scareTimer = setTimeout(() => {
+      if (!scare.open) return;
+      bathDoor.hidden = true;
+      scareFrame.hidden = false;
+      void playScare();
+    }, 1650);
+  }
+
   const isBonus = new URLSearchParams(location.search).has('bonus');
 
   effects.addEventListener('click', event => {
     launchFromButton(event);
     if (isBonus) {
-      document.querySelector('#scare').showModal();
-      void playScare();
+      openScare();
     } else {
       void playSound(false);
     }
